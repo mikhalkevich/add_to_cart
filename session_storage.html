@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Web Storage API</title>
+  <style>
+#formbox{
+  float: left;
+  padding: 20px;
+  border: 1px solid #999999;
+}
+#databox{
+  float: left;
+  width: 400px;
+  margin-left: 20px;
+  padding: 20px;
+  border: 1px solid #999999;
+}
+#keyword, #text{
+  width: 200px;
+}
+#databox > div{
+  padding: 5px;
+  border-bottom: 1px solid #999999;
+}
+  </style>
+  <script src="storage.js"></script>
+</head>
+<body>
+  <section id="formbox">
+    <form name="form">
+      <label for="keyword">Keyword: </label><br>
+      <input type="text" name="keyword" id="keyword"><br>
+      <label for="text">Value: </label><br>
+      <textarea name="text" id="text"></textarea><br>
+      <input type="button" id="save" value="Save">
+    </form>
+  </section>
+  <section id="databox">
+    No Information available
+  </section>
+</body>
+<script>
+function initiate(){
+  var button = document.getElementById('save');
+  button.addEventListener('click', newitem);
+  show();
+}
+function newitem(){
+  var keyword = document.getElementById('keyword').value;
+  var value = document.getElementById('text').value;
+  sessionStorage.setItem(keyword, value);
+  show();
+}
+function show(){
+  var databox = document.getElementById('databox');
+  databox.innerHTML = '';
+  for(var f = 0; f < sessionStorage.length; f++){
+    var keyword = sessionStorage.key(f);
+    var value = sessionStorage.getItem(keyword);
+    databox.innerHTML += '<div>' + keyword + ' - ' + value + '</div>';
+  }
+}
+addEventListener('load', initiate);
+</script>
+</html>
